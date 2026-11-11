@@ -17,35 +17,56 @@
     <span class="card-tag">GASCAR</span>
     <h2>GASCAR Race Control</h2>
     <p>Offline companion app for the tabletop racing game <em>Warp Space: GASCAR</em> — build ships and crews, design racecourses, and run races.</p>
+    <span class="visits" data-key="gascar" hidden></span>
   </a>
   <a class="card" href="wsvb/">
     <span class="card-tag">WSVB</span>
     <h2>Warp Space Vehicle Builder</h2>
     <p>Design and manage starships and vehicles for the <em>Warp Space</em> tabletop RPG.</p>
+    <span class="visits" data-key="wsvb" hidden></span>
   </a>
   <a class="card" href="WSHB/">
     <span class="card-tag">WSHB</span>
     <h2>Warp Space Hero Builder</h2>
     <p>Build heroes and characters for the <em>Warp Space</em> tabletop RPG.</p>
+    <span class="visits" data-key="wshb" hidden></span>
   </a>
   <a class="card" href="rlcb/">
     <span class="card-tag">RLCB</span>
     <h2>Rivers of London Investigator Sheet</h2>
     <p>Interactive character sheet for the <em>Rivers of London</em> RPG.</p>
+    <span class="visits" data-key="rlcb" hidden></span>
   </a>
   <a class="card" href="RetroAdventureHP28S/">
     <span class="card-tag">HP-28S</span>
     <h2>HP-28S 3D Adventure</h2>
     <p>A browser remake of Paul Dale's 1990 HP-28S dungeon game.</p>
+    <span class="visits" data-key="hp28s" hidden></span>
   </a>
   <a class="card" href="Zener/">
     <span class="card-tag">ZENER</span>
     <h2>Zener Card Test</h2>
     <p>Test your ESP with the classic Zener deck: guess all 25 cards blind, then see your score and track your history.</p>
+    <span class="visits" data-key="zener" hidden></span>
   </a>
 </main>
 <footer>
-  All of these apps run entirely in your browser — nothing is uploaded anywhere.
+  All of these apps run entirely in your browser — your work is never uploaded anywhere.
+  Each app only adds one to its visit count when it's opened (no personal information).
 </footer>
+<script>
+// Each card's visit count, from the counter the app adds to when it's opened (abacus.jasoncameron.dev).
+// A counter not made yet (no visits) shows 0; if the service can't be reached, the line stays hidden.
+document.querySelectorAll(".visits").forEach(function (el) {
+  fetch("https://abacus.jasoncameron.dev/get/tombonttexas-github-io/" + el.dataset.key)
+    .then(function (r) { return r.status === 404 ? { value: 0 } : r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || typeof d.value !== "number") return;
+      el.textContent = d.value.toLocaleString() + (d.value === 1 ? " visit" : " visits");
+      el.hidden = false;
+    })
+    .catch(function () {});
+});
+</script>
 </body>
 </html>

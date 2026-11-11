@@ -55,7 +55,8 @@ body {
 }
 
 .card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -72,6 +73,7 @@ body {
 
 .card-tag {
   display: inline-block;
+  align-self: flex-start;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -88,7 +90,7 @@ body {
 }
 
 .card p {
-  margin: 0;
+  margin: 0 0 0.8rem;
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.4;
@@ -99,4 +101,21 @@ footer {
   color: var(--muted);
   font-size: 0.8rem;
   padding: 1.5rem;
+}
+
+.visits {
+  display: block;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.visits::before {
+  content: "👁 ";
+}
+
+.visits[hidden] {
+  display: none;
 }
